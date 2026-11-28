@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Tile Santa: Christmas Match – Match the tiles. Help Santa.</title>
+<meta name="description" content="A cozy Christmas tile matching puzzle. Match three, clear the board and help Santa get ready for the big night.">
+<meta property="og:title" content="Tile Santa: Christmas Match">
+<meta property="og:description" content="Match cheerful Christmas tiles, clear the board and help Santa get ready.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎅%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1f1a;--bg2:#163328;--red:#e5383b;--red-d:#9b1d20;--gold:#ffd166;--gold-d:#b0861f;--snow:#f6faf7;--muted:#b9cfc3;--card:#fffaf0;--ink:#3a1c1c;
+--display:"Fredoka","Arial Rounded MT Bold","Trebuchet MS",sans-serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{background:var(--bg);color:var(--snow);font:400 1.0625rem/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden;isolation:isolate;padding:max(5.5rem,env(safe-area-inset-top)) 0 max(3rem,env(safe-area-inset-bottom))}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(55% 50% at 75% 45%,#2c6a4d 0%,transparent 70%),linear-gradient(180deg,var(--bg2),var(--bg))}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,31,26,.6) 0%,rgba(15,31,26,.45) 45%,rgba(15,31,26,.92) 100%)}
+.snow{position:absolute;inset:0;z-index:0;pointer-events:none}
+.snow i{position:absolute;top:-10px;width:var(--z);height:var(--z);border-radius:50%;background:#fff;opacity:.8;left:var(--x);animation:fall var(--d) linear infinite;animation-delay:var(--l)}
+@keyframes fall{to{transform:translate(30px,110vh)}}
+.brand{position:absolute;top:max(1.25rem,env(safe-area-inset-top));left:0;right:0}
+.brand .wrap{display:flex;justify-content:space-between;align-items:center}
+.brand b{font:600 1.5rem var(--display)}
+.brand a{font-weight:800;font-size:.95rem;text-decoration:none;border-bottom:2px solid var(--gold)}
+.hero .wrap{display:grid;gap:1.5rem;align-items:center}
+h1{font:600 clamp(2.8rem,8.5vw,5.25rem)/.98 var(--display);text-wrap:balance;max-width:11ch;text-shadow:0 4px 0 rgba(0,0,0,.35)}
+h1 em{font-style:normal;color:var(--gold)}
+.lede{max-width:30rem;margin:1.25rem 0 1.75rem;font-size:1.2rem}
+.btn{display:inline-flex;align-items:center;padding:.95rem 1.7rem;border-radius:999px;background:var(--red);color:#fff;font:800 1.05rem var(--body);text-decoration:none;box-shadow:0 6px 0 var(--red-d);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(2px);box-shadow:0 4px 0 var(--red-d)}
+.btn:active{transform:translateY(6px);box-shadow:none}
+.hero small{display:block;margin-top:1rem;color:var(--muted);font-size:.9rem}
+.stage{display:grid;place-items:center;order:-1}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:min(340px,100%)}
+.t{aspect-ratio:1;display:grid;place-items:center;font-size:clamp(1.9rem,8vw,2.8rem);background:var(--card);border-radius:14px;box-shadow:0 6px 0 #d9c9a3;animation:pop .5s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--n)*.07s + .2s)}
+.t:nth-child(3n){transform:rotate(-2deg)}
+.t:nth-child(4n+1){transform:rotate(2deg)}
+@keyframes pop{from{opacity:0;transform:translateY(-30px) scale(.7)}}
+.tray{margin-top:18px;display:flex;gap:8px;padding:10px;border-radius:16px;background:#5b3a22;box-shadow:inset 0 4px 0 rgba(0,0,0,.25);width:min(340px,100%);justify-content:center}
+.tray .t{width:calc(25% - 6px);font-size:1.6rem;border-radius:10px;box-shadow:0 4px 0 #d9c9a3;transform:none;animation-delay:1.4s}
+section{padding:clamp(3.5rem,9vw,6.5rem) 0}
+h2{font:600 clamp(2rem,5vw,3rem)/1.05 var(--display);margin-bottom:2rem;text-wrap:balance}
+.play{background:var(--bg2)}
+.steps{list-style:none;padding:0;counter-reset:s;display:grid;gap:1.5rem}
+.steps li{display:grid;grid-template-columns:3rem 1fr;gap:1rem;align-items:start;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:3rem;height:3rem;border-radius:10px;background:var(--gold);color:#3b2a00;font:600 1.5rem var(--display);box-shadow:0 4px 0 var(--gold-d)}
+.steps strong{display:block;font-size:1.2rem}
+.steps span,.feat span{color:var(--muted)}
+.feat{list-style:none;padding:0;display:grid;gap:1.5rem 3rem}
+.feat li{padding-left:1rem;border-left:4px solid var(--red)}
+.feat li:nth-child(3n+2){border-color:var(--gold)}
+.feat li:nth-child(3n){border-color:#6ee7a8}
+.feat strong{display:block;font-size:1.1rem}
+.final{background:linear-gradient(180deg,var(--bg),#7a1c20)}
+.final p{color:#f0d8d8;margin-bottom:1.75rem;max-width:30rem}
+.final .btn{background:var(--gold);color:#3b2a00;box-shadow:0 6px 0 var(--gold-d)}
+footer{padding:2rem 0 calc(2rem + env(safe-area-inset-bottom));color:var(--muted);font-size:.9rem;background:#08140f}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.75rem 2rem;justify-content:space-between}
+footer a{text-underline-offset:3px}
+@media(min-width:820px){
+.hero .wrap{grid-template-columns:1.05fr .95fr;gap:3rem}
+.stage{order:0}
+.play .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:4rem;align-items:start}
+.play h2{margin:0}
+.feat{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){.snow i,.t{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <!-- Put your gameplay clip next to this file as gameplay.webm. If missing, the green background shows. -->
+  <video id="bgvid" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="gameplay.webm" type="video/webm"></video>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <div class="brand"><div class="wrap"><b>🎅 Tile Santa</b><a href="#play">How to play</a></div></div>
+  <div class="wrap">
+    <div>
+      <h1>Match the tiles. <em>Help Santa.</em></h1>
+      <p class="lede">A cozy Christmas tile matching puzzle. Tap, match three of a kind and clear the board before the big night.</p>
+      <a class="btn" data-play href="#">Get it on Google Play</a>
+      <small>Free to play · No timers · All ages</small>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="tiles" id="tiles"></div>
+      <div class="tray"><div class="t">🎁</div><div class="t">🎁</div><div class="t">🎁</div></div>
+    </div>
+  </div>
+</header>
+
+<section class="play" id="play">
+  <div class="wrap">
+    <h2>Tap. Match. Clear.</h2>
+    <ol class="steps">
+      <li><div><strong>Tap a tile</strong><span>It hops straight into your tray.</span></div></li>
+      <li><div><strong>Match 3 identical tiles</strong><span>Three of a kind disappear from the tray.</span></div></li>
+      <li><div><strong>Don’t let the tray fill up</strong><span>Plan ahead, because space is limited.</span></div></li>
+      <li><div><strong>Clear every tile</strong><span>Finish the level and win rewards.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What’s inside</h2>
+    <ul class="feat">
+      <li><strong>🎄 Festive tile sets</strong><span>Gingerbread, candy canes, presents, stockings, ornaments, reindeer and more.</span></li>
+      <li><strong>🎅 Hundreds of handcrafted levels</strong><span>A challenge that grows as you go.</span></li>
+      <li><strong>🎁 Helpful power-ups</strong><span>Shuffle the tiles, undo a move or get extra tray space.</span></li>
+      <li><strong>🪙 Gold and rewards</strong><span>Collect them as you play.</span></li>
+      <li><strong>🔔 Christmas music, snowy visuals</strong><span>Cheerful sounds and a winter wonderland look.</span></li>
+      <li><strong>🧠 Relax and focus</strong><span>No pressure, no timers. Train your focus and memory.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Ho ho ho, happy matching!</h2>
+    <p>Download Tile Santa: Christmas Match and bring the holiday spirit to your pocket.</p>
+    <a class="btn" data-play href="#">Download Tile Santa</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 MapXStudio. All rights reserved.</span>
+    <a href="mailto:vayuabhijeet@gmail.com">Support</a>
+    <a href="your-privacy-policy-link">Privacy policy</a>
+  </div>
+</footer>
+
+<script>
+// Set your Play Store link here.
+var PLAY_URL = "https://play.google.com/store/apps/details?id=YOUR.PACKAGE.NAME";
+document.querySelectorAll("[data-play]").forEach(function(a){a.href=PLAY_URL;});
+var e=["🎁","🍪","🎄","🧦","🦌","🍬","🎅","🔔"],h="";
+for(var i=0;i<16;i++)h+='<div class="t" style="--n:'+i+'">'+e[(i*3+(i>>2))%e.length]+'</div>';
+document.getElementById("tiles").innerHTML=h;
+var s="";
+for(var j=0;j<28;j++)s+='<i style="--x:'+(j*3.7%100)+'%;--z:'+(3+j%4)+'px;--d:'+(8+j%7*1.5)+'s;--l:-'+(j%9)+'s"></i>';
+document.getElementById("snow").innerHTML=s;
+var v=document.getElementById("bgvid");
+if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause();v.style.display="none";}
+v.addEventListener("error",function(){v.style.display="none";},true);
+</script>
+</body>
+</html>
